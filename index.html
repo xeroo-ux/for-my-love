@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For My Love 💕</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #ffd6e8, #fff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      border-radius: 25px;
+      padding: 25px;
+      width: 90%;
+      max-width: 350px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      animation: pop 1s ease;
+      z-index: 2;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .photo {
+      width: 140px;
+      height: 180px;
+      border-radius: 20px;
+      object-fit: cover;
+      object-position: center;
+      border: 4px solid #ff9ecb;
+      box-shadow: 0 6px 15px rgba(255, 158, 203, 0.6);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h2 {
+      color: #ff5fa2;
+      margin-top: 15px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .message {
+      font-weight: bold;
+      color: #ff4d94;
+      margin-top: 15px;
+      animation: glow 2s infinite;
+    }
+
+    @keyframes glow {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff6fae;
+      font-size: 20px;
+      animation: heartFloat 5s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes heartFloat {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-800px); opacity: 0; }
+    }
+
+    .caption {
+      font-size: 12px;
+      color: #777;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img src="foto-kita.jpg" alt="us" class="photo">
+
+    <p class="caption">
+      this is us 🤍 and im right here with you
+    </p>
+
+    <h2>hey my love 💕</h2>
+
+    <p>
+      take a deep breath yaa…<br>
+      kamu ga sendirian, dan kamu ga perlu takut.
+    </p>
+
+    <p class="message">
+      i know u can do it 💪<br>
+      u dont need to be afraid my lovee 💗<br>
+      im always with youu in everywhere 🌍
+    </p>
+
+    <p>
+      apapun hasilnya nanti,<br>
+      aku udah bangga banget sama kamu 🤍
+    </p>
+  </div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.bottom = "0px";
+      heart.style.fontSize = (15 + Math.random() * 20) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    setInterval(createHeart, 700);
+  </script>
+
+</body>
+</html>
